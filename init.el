@@ -140,9 +140,12 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-enabled-themes nil)
+ '(custom-enabled-themes '(ef-light))
  '(custom-safe-themes
-   '("088cd6f894494ac3d4ff67b794467c2aa1e3713453805b93a8bcb2d72a0d1b53"
+   '("4550b33f1c7f1155cd35aa6fc9379dad21636a91c10a1de1b7732bcc0177d983"
+     "374ba7157893123caaf89df302153ce57c16e4ad4b51f127b9306b80560a6a2d"
+     "5e2b82d4d3c794cdc1d46fe2a6ca54efed4df7caaefa3e80d6f566a9a24bc881"
+     "088cd6f894494ac3d4ff67b794467c2aa1e3713453805b93a8bcb2d72a0d1b53"
      "c9d837f562685309358d8dc7fccb371ed507c0ae19cf3c9ae67875db0c038632"
      "19d62171e83f2d4d6f7c31fc0a6f437e8cec4543234f0548bad5d49be8e344cd"
      "93011fe35859772a6766df8a4be817add8bfe105246173206478a0706f88b33d"
@@ -310,7 +313,7 @@
 	lsp-headerline-breadcrumb-enable-diagnostics nil
 	lsp-headerline-breadcrumb-icons-enable nil
 	lsp-enable-snippet nil
-	lsp-enable-indentation t
+	lsp-enable-indentation nil  ; was t: let clojure-mode handle indent
 	lsp-file-watch-threshold 5000
 	lsp-completion-no-cache nil
 	;; lsp-enable-file-watchers t
@@ -634,6 +637,10 @@
 
 ;;;; ------------------------------------------------------------------------
 ;;;; Doom modeline
+
+(line-number-mode 1)
+(column-number-mode 1)
+(display-battery-mode 1)
 
 (use-package doom-modeline
   :ensure t
@@ -984,12 +991,12 @@
 ;;   :init (load-theme 'spacemacs-dark t))
 
 
-(use-package catppuccin-theme
-  :ensure t
-  :config
-  ;; Choose one of the available flavors: 'latte, 'frappe, 'macchiato, or 'mocha
-  (setq catppuccin-flavor 'mocha)
-  (load-theme 'catppuccin t))
+;; (use-package catppuccin-theme
+;;   :ensure t
+;;   :config
+;;   ;; Choose one of the available flavors: 'latte, 'frappe, 'macchiato, or 'mocha
+;;   (setq catppuccin-flavor 'mocha)
+;;   (load-theme 'catppuccin t))
 
 
 
@@ -1497,6 +1504,35 @@
         (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
   (require 'org-roam-dailies)
   (org-roam-db-autosync-mode))
+
+;; ------------------------------------------------------------------
+;; hl-todo - make TODO / FIXME / NOTE / CAUTION / HACK etc. stand out
+
+(use-package hl-todo
+  :ensure t
+  :hook ((prog-mode . hl-todo-mode)
+         (conf-mode . hl-todo-mode)
+         (yaml-mode . hl-todo-mode))
+  :bind (:map hl-todo-mode-map
+              ("M-g t"   . hl-todo-next)
+              ("M-g T"   . hl-todo-previous)
+              ("C-c s t" . hl-todo-occur))
+  :custom
+  (hl-todo-highlight-punctuation ":")
+  (hl-todo-keyword-faces
+   `(("TODO"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#f9e2af" :weight bold))
+     ("FIXME"   . (:inherit hl-todo :foreground "#1e1e2e" :background "#f38ba8" :weight bold))
+     ("BUG"     . (:inherit hl-todo :foreground "#1e1e2e" :background "#f38ba8" :weight bold))
+     ("XXX"     . (:inherit hl-todo :foreground "#1e1e2e" :background "#f38ba8" :weight bold))
+     ("CAUTION" . (:inherit hl-todo :foreground "#1e1e2e" :background "#fab387" :weight bold))
+     ("WARNING" . (:inherit hl-todo :foreground "#1e1e2e" :background "#fab387" :weight bold))
+     ("HACK"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#cba6f7" :weight bold))
+     ("KLUDGE"  . (:inherit hl-todo :foreground "#1e1e2e" :background "#cba6f7" :weight bold))
+     ("TEMP"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#cba6f7" :weight bold))
+     ("NOTE"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#89b4fa" :weight bold))
+     ("INFO"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#89b4fa" :weight bold))
+     ("REVIEW"  . (:inherit hl-todo :foreground "#1e1e2e" :background "#94e2d5" :weight bold))
+     ("DONE"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#a6e3a1" :weight bold)))))
 
 (provide 'init)
 ;;; init.el ends here
