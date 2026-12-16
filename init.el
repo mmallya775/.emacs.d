@@ -1010,7 +1010,7 @@
   (setq rustic-lsp-client 'lsp)
   ;; Format on save
   (setq rustic-format-on-save t)
-  (setq lsp-inlay-hints-enable t)
+  (setq lsp-inlay-hint-enable t)
   ;; Faster completions
   (setq lsp-idle-delay 0.2
         lsp-rust-analyzer-server-display-inlay-hints t
@@ -1029,6 +1029,8 @@
   (setq lsp-ui-sideline-show-diagnostics t
 	lsp-ui-sideline-show-hover nil ;; hover noise gets old fast
 	lsp-ui-sideline-show-code-actions nil)
+  (setq rustic-cargo-run-use-comint t)
+  (setq rustic-format-display-method 'ignore)
   )
 
 (with-eval-after-load 'dap-mode
