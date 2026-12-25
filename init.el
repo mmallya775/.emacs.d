@@ -140,9 +140,10 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-enabled-themes '(ef-light))
+ '(custom-enabled-themes '(catppuccin))
  '(custom-safe-themes
-   '("4550b33f1c7f1155cd35aa6fc9379dad21636a91c10a1de1b7732bcc0177d983"
+   '("03dd9f5ae4870f3b39bb73f568ea9487417dd9d1d488084f7de2e927c554d24d"
+     "4550b33f1c7f1155cd35aa6fc9379dad21636a91c10a1de1b7732bcc0177d983"
      "374ba7157893123caaf89df302153ce57c16e4ad4b51f127b9306b80560a6a2d"
      "5e2b82d4d3c794cdc1d46fe2a6ca54efed4df7caaefa3e80d6f566a9a24bc881"
      "088cd6f894494ac3d4ff67b794467c2aa1e3713453805b93a8bcb2d72a0d1b53"
@@ -271,6 +272,7 @@
   :init
   (setq clojure-insert-namespace-template nil)
   :config
+  (setq clojure-indent-style 'always-indent)
   (define-clojure-indent
    (reg-sub '(1))
    (reg-event-db '(1))
@@ -991,12 +993,12 @@
 ;;   :init (load-theme 'spacemacs-dark t))
 
 
-;; (use-package catppuccin-theme
-;;   :ensure t
-;;   :config
-;;   ;; Choose one of the available flavors: 'latte, 'frappe, 'macchiato, or 'mocha
-;;   (setq catppuccin-flavor 'mocha)
-;;   (load-theme 'catppuccin t))
+(use-package catppuccin-theme
+  :ensure t
+  :config
+  ;; Choose one of the available flavors: 'latte, 'frappe, 'macchiato, or 'mocha
+  (setq catppuccin-flavor 'mocha)
+  (load-theme 'catppuccin t))
 
 
 
@@ -1119,8 +1121,8 @@
 ;; ==========================================================================
 ;; Fira code font
 (set-face-attribute 'default nil
-  :family "Aporetic Serif Mono"
-  :height 120)
+  :family "FiraCode Nerd Font"
+  :height 110)
 
 
 (use-package ligature
@@ -1535,6 +1537,7 @@
      ("INFO"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#89b4fa" :weight bold))
      ("REVIEW"  . (:inherit hl-todo :foreground "#1e1e2e" :background "#94e2d5" :weight bold))
      ("DONE"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#a6e3a1" :weight bold)))))
+
 
 (provide 'init)
 ;;; init.el ends here
