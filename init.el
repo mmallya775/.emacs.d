@@ -142,7 +142,8 @@
  ;; If there is more than one, they won't work right.
  '(custom-enabled-themes '(catppuccin))
  '(custom-safe-themes
-   '("03dd9f5ae4870f3b39bb73f568ea9487417dd9d1d488084f7de2e927c554d24d"
+   '("c4df9006b9eb32599d758800a32f3487c2cdf13826084511783b47d419024af2"
+     "03dd9f5ae4870f3b39bb73f568ea9487417dd9d1d488084f7de2e927c554d24d"
      "4550b33f1c7f1155cd35aa6fc9379dad21636a91c10a1de1b7732bcc0177d983"
      "374ba7157893123caaf89df302153ce57c16e4ad4b51f127b9306b80560a6a2d"
      "5e2b82d4d3c794cdc1d46fe2a6ca54efed4df7caaefa3e80d6f566a9a24bc881"
@@ -184,7 +185,6 @@
      "8c7e832be864674c220f9a9361c851917a93f921fedb7717b1b5ece47690c098"
      "10e330880269244ae45ae9e02fe6f55766da9e15036e7c7f07d7ce228195deb5"
      "516ec39655c85f346393f5d93e0f03602b6bfc33335bf2fd673016c9c4cdc69e"))
- '(lsp-go-use-placeholders t nil nil "Customized with use-package lsp-mode")
  '(package-selected-packages
    '(all-the-icons all-the-icons-dired auto-package-update blacken
 		   browse-kill-ring cape catppuccin-theme cider
@@ -194,20 +194,21 @@
 		   cmake-ide cmake-mode consult consult-lsp corfu
 		   corfu-terminal dap-mode dashboard deadgrep direnv
 		   docker docker-compose-mode dockerfile-mode
-		   doom-modeline doom-themes ef-themes eval-sexp-fu
-		   exec-path-from-shell expand-region flycheck
-		   git-gutter git-gutter-fringe go-mode jtsx kind-icon
-		   ligature lsp-mode lsp-pyright lsp-treemacs lsp-ui
-		   magit magit-delta magit-todos marginalia
-		   monokai-pro-theme monokai-theme multiple-cursors
-		   orderless org-roam paredit paren-face prettier
-		   projectile py-isort python-docstring pyvenv
-		   rainbow-delimiters rustic smartparens
-		   solarized-theme spacemacs-theme surround
-		   symbol-overlay toml-mode transpose-frame treemacs
+		   doom-modeline doom-themes dune ef-themes
+		   eval-sexp-fu exec-path-from-shell expand-region
+		   flycheck git-gutter git-gutter-fringe go-mode jtsx
+		   kind-icon ligature lsp-mode lsp-pyright
+		   lsp-treemacs lsp-ui magit magit-delta magit-todos
+		   marginalia monokai-pro-theme monokai-theme
+		   multiple-cursors orderless org-roam paredit
+		   paren-face prettier projectile py-isort
+		   python-docstring pyvenv rainbow-delimiters rustic
+		   smartparens solarized-theme surround symbol-overlay
+		   toml-mode transpose-frame treemacs
 		   treemacs-icons-dired treemacs-magit
-		   treemacs-projectile undo-tree vertico vterm
-		   vterm-toggle yasnippet yasnippet-snippets))
+		   treemacs-projectile tuareg undo-tree utop vertico
+		   vterm vterm-toggle yasnippet yasnippet-snippets
+		   zenburn-theme))
  '(safe-local-variable-values
    '((eval define-clojure-indent (l/matcha '(1 (:defn)))
 	   (l/matche '(1 (:defn)))
@@ -982,7 +983,8 @@
 	 (c++-mode . smartparens-mode)
 	 (c-mode . smartparens-mode)
 	 (cmake-mode . smartparens-mode)
-	 (python-mode . smartparens-mode))
+	 (python-mode . smartparens-mode)
+	 (tuareg-mode . smartparens-mode))
   :config
   (require 'smartparens-config))
 
@@ -1122,7 +1124,7 @@
 ;; Fira code font
 (set-face-attribute 'default nil
   :family "FiraCode Nerd Font"
-  :height 110)
+  :height 120)
 
 
 (use-package ligature
@@ -1538,6 +1540,39 @@
      ("REVIEW"  . (:inherit hl-todo :foreground "#1e1e2e" :background "#94e2d5" :weight bold))
      ("DONE"    . (:inherit hl-todo :foreground "#1e1e2e" :background "#a6e3a1" :weight bold)))))
 
+;; ==============================================================
+;; OCaml setup
+;; Needs these in your opam switch first:
+;;   opam install ocaml-lsp-server ocamlformat utop
+ 
+;; Major mode for .ml / .mli / .mly / .mll (auto-mode entries come from tuareg itself)
+(use-package tuareg
+  :ensure t
+  :hook ((tuareg-mode . lsp)                       ; ocamllsp via lsp-mode
+         (tuareg-mode . my/ocaml-format-on-save)))
+ 
+;; Format with ocamlformat through the LSP server.
+;; Only works when the project has a .ocamlformat file; errors are ignored so a
+;; missing file never blocks saving.
+(defun my/ocaml-lsp-format ()
+  (when (bound-and-true-p lsp-mode)
+    (ignore-errors (lsp-format-buffer))))
+ 
+(defun my/ocaml-format-on-save ()
+  (add-hook 'before-save-hook #'my/ocaml-lsp-format nil t))
+ 
+;; dune / dune-project / dune-workspace files
+(use-package dune
+  :ensure t)
+ 
+;; REPL: C-c C-s starts utop, C-x C-e / C-c C-b / C-c C-r send phrase/buffer/region
+(use-package utop
+  :ensure t
+  :hook (tuareg-mode . utop-minor-mode)
+  :config
+  ;; Inside a dune project, this loads your project's libraries instead:
+  ;; (setq utop-command "opam exec -- dune utop . -- -emacs")
+  (setq utop-command "opam exec -- utop -emacs"))
 
 (provide 'init)
 ;;; init.el ends here
