@@ -192,8 +192,8 @@
 		   clj-refactor clojure-mode
 		   clojure-mode-extra-font-locking cmake-font-lock
 		   cmake-ide cmake-mode consult consult-lsp corfu
-		   corfu-terminal dap-mode dashboard deadgrep direnv
-		   docker docker-compose-mode dockerfile-mode
+		   corfu-terminal crux dap-mode dashboard deadgrep
+		   direnv docker docker-compose-mode dockerfile-mode
 		   doom-modeline doom-themes dune ef-themes
 		   eval-sexp-fu exec-path-from-shell expand-region
 		   flycheck git-gutter git-gutter-fringe go-mode jtsx
@@ -1421,15 +1421,19 @@
   :bind (("C-c i" . blamer-show-commit-info))
   :custom
   (blamer-idle-time 0.3)                  ; wait before showing
-  (blamer-min-offset 20)                  ; minimum gap after the code
+  (blamer-min-offset 30)                  ; minimum gap after the code
   (blamer-max-commit-message-length 60)
   (blamer-author-formatter "  %s, ")
   (blamer-datetime-formatter "%s")
   (blamer-commit-formatter " • %s")
   :custom-face
-  (blamer-face ((t :foreground "#4a9fb0" :background unspecified
+  (blamer-face ((t :foreground "#6c7693" :background unspecified
                    :slant italic :weight normal :height 0.9)))
   :config
   (global-blamer-mode 1))
+
+(use-package crux
+  :bind (("C-c D" . crux-duplicate-current-line-or-region)))
+
 (provide 'init)
 ;;; init.el ends here
