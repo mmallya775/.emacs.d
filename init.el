@@ -273,7 +273,7 @@
   :init
   (setq clojure-insert-namespace-template nil)
   :config
-  (setq clojure-indent-style 'always-indent)
+  ;;(setq clojure-indent-style 'always-indent)
   (define-clojure-indent
    (reg-sub '(1))
    (reg-event-db '(1))
@@ -412,61 +412,6 @@
               ("C-M-<right>" . paredit-backward-barf-sexp)))
 
 
-
-;;;------------------------------------------------------------
-;; Company mode for the suggestions and completions (apparently corfu is better so commenting this out 2026-03-13)
-
-;; (use-package company
-;;   :ensure t
-;;   :init
-;;   ;; The :init keyword is for code that needs to run before the package is loaded.
-;;   ;; We can enable global-company-mode here, as it's a very light operation.
-;;   (global-company-mode 1)
-;;   :custom
-;;   ;; ;; Disabling the grammar autocomplete
-;;   ;; (company-backends '(
-;;   ;;                     (company-lsp company-yasnippet company-capf)
-;;   ;;                     ))
-;;   ;; The :custom keyword is perfect for setting variables
-;;   (company-idle-delay 0)
-;;   (company-minimum-prefix-length 1)
-;;   (company-tooltip-align-annotations t)
-;;   (company-selection-wrap-around t)
-;;   (company-show-numbers t)
-;;   (company-dabbrev-downcase nil)
-;;   (company-require-match nil)
-;;   :config
-;;   ;; The :config keyword runs after the package has been loaded.
-;;   ;; This is where you put package-specific function calls and keybindings.
-;;   (when (fboundp 'company-tng-configure-default)
-;;     (company-tng-configure-default))
-;;   :bind
-;;   ;; The :bind keyword provides a clean, declarative way to set keybindings.
-;;   (:map company-active-map
-;;         ("C-n" . company-select-next)
-;;         ("C-p" . company-select-previous)
-;;         ("<tab>" . company-complete-selection)
-;;         ("TAB" . company-indent-or-complete-common)
-;;         ("C-s" . company-filter-candidates)
-;;         ("C-d" . company-show-doc-buffer))
-;;   (:map global-map
-;;         ("M-/" . company-complete)))
-
-;; ;;;!!! Experimental stuff for better sorting and fuzziness
-;; (use-package prescient
-;;   :ensure t
-;;   :config
-;;   (prescient-persist-mode 1))
-
-;; (use-package company-prescient
-;;   :ensure t
-;;   :config
-;;   (company-prescient-mode 1))
-
-;; ;;<> Better UI for company mode
-;; (use-package company-box
-;;   :hook (company-mode . company-box-mode))
-
 ;; ------------------------------------------------------------
 ;; CORFU - modern in-buffer completion
 ;; ------------------------------------------------------------
@@ -546,12 +491,6 @@
   :custom
   (flycheck-check-syntax-automatically '(save idle-change mode-enabled new-line))
   (flycheck-idle-change-delay 0.5))
-
-;; ;;<> clj-kondo support for flycheck
-
-;; (use-package flycheck-clj-kondo
-;;   :ensure t
-;;   :after flycheck)
 
 
 ;;; ----------------------------------------------------------------------
@@ -749,22 +688,6 @@
 ;; -------------------------------------------------------------------
 ;; A better dashboard for emacs
 
-;; (use-package dashboard
-;;   :ensure t
-;;   :after all-the-icons
-;;   :config
-;;   (dashboard-setup-startup-hook)
-;;   (setq dashboard-items '((recents  . 5)
-;;                            (projects . 5)
-;;                            (bookmarks . 5)
-;; 			   (agenda . 5)))
-;;   (setq dashboard-startup-banner 'logo)
-;;   (setq dashboard-center-content t)
-;;   (setq dashboard-vertically-center-content t)
-;;   (setq dashboard-icon-type 'nerd-icons)
-;;   (setq dashboard-set-heading-icons t)
-;;   (setq dashboard-set-file-icons t)
-;;   (setq dashboard-show-shortcuts t))
 (use-package dashboard
   :ensure t
   :after nerd-icons
@@ -821,9 +744,6 @@
   :ensure t
   :mode ("Dockerfile\\'" . dockerfile-mode))
 
-;; (use-package docker-compose-mode
-;;   :ensure t
-;;   :mode ("docker-compose\\.yml\\'" . docker-compose-mode))
 
 
 (use-package docker
@@ -855,14 +775,6 @@
   (setq auto-package-update-delete-old-versions t
         auto-package-update-interval 7) 
   (auto-package-update-maybe))
-
-
-;;;;; ----------------------------------------------------------------
-;;; Adjust font for a bigger screen
-
-;;(set-face-attribute 'default nil :font "Monospace-15")
-
-
 
 
 ;;; -----------------------------------------------------------------
@@ -947,8 +859,6 @@
   ("C-M-SPC" . hydra-expand-region/body))
 
 
-
-
 ;; ==============================================================
 ;; A bit of golang stuff below
 
@@ -963,14 +873,6 @@
   ;; Use goimports instead of gofmt if available
   (setq gofmt-command "goimports"))
 
-
-;; (use-package gotest
-;;   :ensure t
-;;   :after go-mode
-;;   :bind (:map go-mode-map
-;;               ("C-c t t" . go-test-current-test)
-;;               ("C-c t f" . go-test-current-file)
-;;               ("C-c t p" . go-test-current-project)))
 
 (with-eval-after-load 'dap-mode
   (require 'dap-dlv-go))
@@ -987,12 +889,6 @@
 	 (tuareg-mode . smartparens-mode))
   :config
   (require 'smartparens-config))
-
-
-;; (use-package spacemacs-theme
-;;   :ensure t
-;;   :defer t
-;;   :init (load-theme 'spacemacs-dark t))
 
 
 (use-package catppuccin-theme
@@ -1061,26 +957,6 @@
   :ensure t
   :hook (cmake-mode . cmake-font-lock-activate))
 
-;; LSP mode integration for C++
-;; (use-package lsp-mode
-;;   :ensure t
-;;   :hook ((c++-mode . lsp)
-;;          (c-mode . lsp)
-;;          (cmake-mode . lsp))
-;;   :custom
-;;   (lsp-clients-clangd-args
-;;    '("--header-insertion=never"
-;;      "--cross-file-rename"
-;;      "--clang-tidy"
-;;      "--completion-style=detailed"))
-;;   :config
-;;   (setq lsp-prefer-flymake nil))
-
-;; LSP UI (already loaded for other languages)
-;; Will automatically enhance C++ hover docs, references, etc.
-
-;; Company mode completions (already active globally)
-
 ;; ==============================================================
 ;; CMake project building and running
 
@@ -1146,19 +1022,6 @@
   (global-ligature-mode t))
 
 
-;; === =======
-;; Nice parens highlight
-;; (use-package highlight-parentheses
-;;   :ensure t
-;;   :hook ((clojure-mode clojurescript-mode emacs-lisp-mode) . highlight-parentheses-mode)
-;;   :config
-;;   ;; Strong visible face - override theme
-;;   (set-face-attribute 'highlight-parentheses-highlight nil
-;;                       :weight 'bold
-;;                       :underline t
-;;                       :background "#3a3f5a")
-;;   )
-
 (use-package paren-face
   :ensure t
   :hook (prog-mode . paren-face-mode))
@@ -1183,15 +1046,6 @@
   :init
   ;; Use GitHub-flavored markdown for README.md by default
   (setq markdown-command "pandoc"))
-
-
-;; Nice python stuff
-;; (use-package lsp-pyright
-;;   :ensure t
-;;   :custom (lsp-pyright-langserver-command "pyright") ;; or basedpyright
-;;   :hook (python-mode . (lambda ()
-;;                           (require 'lsp-pyright)
-;;                           (lsp))))  ; or lsp-deferred
 
 
 
@@ -1312,22 +1166,6 @@
 
 
 ;; ------------------------------------------------------------------
-;; Dimmer - dim inactive windows
-
-;; (use-package dimmer
-;;   :ensure t
-;;   :custom
-;;   (dimmer-fraction 0.3)
-;;   (dimmer-adjustment-mode :foreground)
-;;   (dimmer-use-colorspace :rgb)
-;;   :config
-;;   ;; Don't dim these buffers
-;;   (dimmer-configure-which-key)
-;;   (dimmer-configure-magit)
-;;   (dimmer-configure-posframe)
-;;   (dimmer-mode 1))
-
-;; ------------------------------------------------------------------
 ;; Vterm - proper terminal inside Emacs
 
 (use-package vterm
@@ -1430,50 +1268,23 @@
          (jtsx-typescript-mode . prettier-mode)))
 
 ;; ---------------------------------------------------------------
-;; Clojure completion: clojure-lsp only, dabbrev merged in
-
-(with-eval-after-load 'lsp-mode
-  ;; (advice-add #'lsp-completion-at-point :around #'cape-wrap-buster)
-  )
-
-;; (add-hook 'cider-mode-hook
-;;           (lambda ()
-;;             (remove-hook 'completion-at-point-functions
-;;                          #'cider-complete-at-point t)))
-
-;; (defun my/corfu-sort-dabbrev-last (cands)
-;;   "Keep lsp candidates first (in their incoming order), everything else after."
-;;   (let (lsp other)
-;;     (dolist (c cands)
-;;       (if (get-text-property 0 'lsp-completion-item c)
-;;           (push c lsp)
-;;         (push c other)))
-;;     (nconc (nreverse lsp) (nreverse other))))
-
-;; ;; (defun my/clojure-capf ()
-;; ;;   (setq-local completion-at-point-functions
-;; ;;               (list (cape-capf-super #'lsp-completion-at-point
-;; ;;                                      #'cape-dabbrev)
-;; ;;                     #'cape-file))
-;; ;;   ;; Note: this override bypasses Corfu's sorting, so corfu-history
-;; ;;   ;; ranking does not apply in Clojure buffers (it still does elsewhere).
-;; ;;   (setq-local corfu-sort-override-function #'my/corfu-sort-dabbrev-last))
-;; (defun my/clojure-capf ()
-;;   (setq-local completion-at-point-functions
-;;               (list (cape-capf-super #'lsp-completion-at-point
-;;                                      #'cider-complete-at-point)
-;;                     #'cape-file))
-;;   (setq-local corfu-sort-override-function #'my/corfu-sort-dabbrev-last))
+;; Clojure completion: clojure-lsp + CIDER
 
 (defun my/corfu-sort-lsp-first (cands)
-  "Put LSP candidates first and drop later ones with the same name."
-  (let (lsp other)
+  "Keep LSP's ordering, but use CIDER's entry for names both sources have."
+  (let ((cider (make-hash-table :test #'equal))
+        lsp other)
     (dolist (c cands)
       (if (get-text-property 0 'lsp-completion-item c)
           (push c lsp)
+        (puthash (substring-no-properties c) c cider)
         (push c other)))
-    (cl-remove-duplicates (nconc (nreverse lsp) (nreverse other))
-                          :test #'string= :from-end t)))
+    (cl-remove-duplicates
+     (nconc (mapcar (lambda (c)
+                      (gethash (substring-no-properties c) cider c))
+                    (nreverse lsp))
+            (nreverse other))
+     :test #'string= :from-end t)))
 
 (defun my/lsp-capf ()
   "LSP completion, only when it is active in this buffer."
@@ -1488,12 +1299,6 @@
   (setq-local corfu-sort-override-function #'my/corfu-sort-lsp-first))
 
 (add-hook 'cider-mode-hook #'my/clojure-capf)
-
-;; [REMOVED] old hook, now handled inside my/lsp-mode-setup-completion below:
-;; (add-hook 'lsp-completion-mode-hook
-;;           (lambda ()
-;;             (when (derived-mode-p 'clojure-mode)
-;;               (my/clojure-capf))))
 
 
 (defun my/orderless-flex-first (_pattern index _total)
@@ -1597,6 +1402,31 @@
   ;; Inside a dune project, this loads your project's libraries instead:
   ;; (setq utop-command "opam exec -- dune utop . -- -emacs")
   (setq utop-command "opam exec -- utop -emacs"))
+
+(defun my/java-symbol-p (sym)
+  "Non-nil if SYM looks like Java: .method, Class, Class. or Class/member."
+  (let ((case-fold-search nil))
+    (string-match-p "\\`\\(?:\\.\\|\\(?:[a-z0-9_]+\\.\\)*[A-Z]\\)" sym)))
+
+(defun my/lsp-ui-doc-prefer-cider (orig hover bounds buffer &rest args)
+  "Show CIDER docs in the lsp-ui popup for Java symbols only."
+  (let ((doc (when (and bounds (buffer-live-p buffer))
+               (with-current-buffer buffer
+                 (when (and (derived-mode-p 'clojure-mode)
+                            (fboundp 'cider-connected-p)
+                            (cider-connected-p))
+                   (let ((sym (buffer-substring-no-properties
+                               (car bounds) (cdr bounds))))
+                     (when (my/java-symbol-p sym)
+                       (when-let* ((doc-buf (ignore-errors
+                                              (cider-create-doc-buffer sym))))
+                         (with-current-buffer doc-buf (buffer-string))))))))))
+    (apply orig
+           (if doc (lsp-make-hover :contents doc) hover)
+           bounds buffer args)))
+
+(with-eval-after-load 'lsp-ui-doc
+  (advice-add 'lsp-ui-doc--callback :around #'my/lsp-ui-doc-prefer-cider))
 
 (provide 'init)
 ;;; init.el ends here
