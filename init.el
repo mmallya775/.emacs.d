@@ -1016,7 +1016,7 @@
   (setq rustic-format-on-save t)
   (setq lsp-inlay-hint-enable t)
   ;; Faster completions
-  (setq lsp-idle-delay 0.2
+  (setq lsp-idle-delay 0.5
         lsp-rust-analyzer-server-display-inlay-hints t
         lsp-rust-analyzer-cargo-watch-command "clippy")
   ;; Better rust-analyzer settings
@@ -1433,37 +1433,61 @@
 ;; Clojure completion: clojure-lsp only, dabbrev merged in
 
 (with-eval-after-load 'lsp-mode
-  (advice-add #'lsp-completion-at-point :around #'cape-wrap-buster))
+  ;; (advice-add #'lsp-completion-at-point :around #'cape-wrap-buster)
+  )
 
-(add-hook 'cider-mode-hook
-          (lambda ()
-            (remove-hook 'completion-at-point-functions
-                         #'cider-complete-at-point t)))
+;; (add-hook 'cider-mode-hook
+;;           (lambda ()
+;;             (remove-hook 'completion-at-point-functions
+;;                          #'cider-complete-at-point t)))
 
-(defun my/corfu-sort-dabbrev-last (cands)
-  "Keep lsp candidates first (in their incoming order), everything else after."
+;; (defun my/corfu-sort-dabbrev-last (cands)
+;;   "Keep lsp candidates first (in their incoming order), everything else after."
+;;   (let (lsp other)
+;;     (dolist (c cands)
+;;       (if (get-text-property 0 'lsp-completion-item c)
+;;           (push c lsp)
+;;         (push c other)))
+;;     (nconc (nreverse lsp) (nreverse other))))
+
+;; ;; (defun my/clojure-capf ()
+;; ;;   (setq-local completion-at-point-functions
+;; ;;               (list (cape-capf-super #'lsp-completion-at-point
+;; ;;                                      #'cape-dabbrev)
+;; ;;                     #'cape-file))
+;; ;;   ;; Note: this override bypasses Corfu's sorting, so corfu-history
+;; ;;   ;; ranking does not apply in Clojure buffers (it still does elsewhere).
+;; ;;   (setq-local corfu-sort-override-function #'my/corfu-sort-dabbrev-last))
+;; (defun my/clojure-capf ()
+;;   (setq-local completion-at-point-functions
+;;               (list (cape-capf-super #'lsp-completion-at-point
+;;                                      #'cider-complete-at-point)
+;;                     #'cape-file))
+;;   (setq-local corfu-sort-override-function #'my/corfu-sort-dabbrev-last))
+
+(defun my/corfu-sort-lsp-first (cands)
+  "Put LSP candidates first and drop later ones with the same name."
   (let (lsp other)
     (dolist (c cands)
       (if (get-text-property 0 'lsp-completion-item c)
           (push c lsp)
         (push c other)))
-    (nconc (nreverse lsp) (nreverse other))))
+    (cl-remove-duplicates (nconc (nreverse lsp) (nreverse other))
+                          :test #'string= :from-end t)))
 
-;; (defun my/clojure-capf ()
-;;   (setq-local completion-at-point-functions
-;;               (list (cape-capf-super #'lsp-completion-at-point
-;;                                      #'cape-dabbrev)
-;;                     #'cape-file))
-;;   ;; Note: this override bypasses Corfu's sorting, so corfu-history
-;;   ;; ranking does not apply in Clojure buffers (it still does elsewhere).
-;;   (setq-local corfu-sort-override-function #'my/corfu-sort-dabbrev-last))
+(defun my/lsp-capf ()
+  "LSP completion, only when it is active in this buffer."
+  (when (bound-and-true-p lsp-completion-mode)
+    (lsp-completion-at-point)))
+
 (defun my/clojure-capf ()
   (setq-local completion-at-point-functions
-              (list (cape-capf-super #'lsp-completion-at-point
-                                     #'cider-complete-at-point
-                                     #'cape-dabbrev)
+              (list (cape-capf-super #'my/lsp-capf
+                                     #'cider-complete-at-point)
                     #'cape-file))
-  (setq-local corfu-sort-override-function #'my/corfu-sort-dabbrev-last))
+  (setq-local corfu-sort-override-function #'my/corfu-sort-lsp-first))
+
+(add-hook 'cider-mode-hook #'my/clojure-capf)
 
 ;; [REMOVED] old hook, now handled inside my/lsp-mode-setup-completion below:
 ;; (add-hook 'lsp-completion-mode-hook
