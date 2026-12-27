@@ -1420,12 +1420,14 @@
   :demand t
   :bind (("C-c i" . blamer-show-commit-info))
   :custom
+  (blamer-max-lines 1)
   (blamer-idle-time 0.3)                  ; wait before showing
   (blamer-min-offset 30)                  ; minimum gap after the code
   (blamer-max-commit-message-length 60)
   (blamer-author-formatter "  %s, ")
   (blamer-datetime-formatter "%s")
   (blamer-commit-formatter " • %s")
+  (blamer-smart-background-p nil)
   :custom-face
   (blamer-face ((t :foreground "#6c7693" :background unspecified
                    :slant italic :weight normal :height 0.9)))
