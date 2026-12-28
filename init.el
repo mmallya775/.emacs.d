@@ -1419,5 +1419,15 @@
 (use-package crux
   :bind (("C-c D" . crux-duplicate-current-line-or-region)))
 
+(use-package flycheck-clj-kondo
+  :ensure t)
+
+(with-eval-after-load 'clojure-mode
+  (require 'flycheck-clj-kondo))
+
+(with-eval-after-load 'tramp
+  (add-to-list 'tramp-remote-path "/home/linuxbrew/.linuxbrew/bin" t))
+
+
 (provide 'init)
 ;;; init.el ends here
